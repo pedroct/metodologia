@@ -43,9 +43,14 @@ Abra o agente na pasta do projeto e escreva o que quer com as suas palavras. Fra
 | "Começa a revisão de qualidade de código" | Segue o mesmo ritual no fluxo de qualidade, que vem depois da arquitetura |
 | "A fatia de cadastro está pronta para o portão" | Roda os verificadores, confere os portões e registra o resultado |
 
-Antes do "aprovado", o agente não altera ADR, regras nem código, mesmo que você peça para adiantar.
+Antes do "aprovado", o agente não altera ADR, regras nem código, mesmo que você peça para adiantar. Cada etapa
+segue este ritual:
+
+![O ritual de cada etapa: você chama a skill, a skill condutora lê o checklist, aplica a lente e escreve o documento da etapa, para e pede aprovação; com ajustes, volta ao documento; com o aprovado, a skill registrar-etapa cria o ADR só com os itens aprovados e faz os commits](docs/img/fluxo-ritual.svg)
 
 ## As etapas
+
+![As etapas dos dois fluxos: arquitetura de 0 a 6, com 3b e 6 condicionais, e depois qualidade de código de 0 a 6, terminando no código medido nos portões](docs/img/fluxo-etapas.svg)
 
 | Fluxo | # | Etapa | Lente |
 | --- | --- | --- | --- |

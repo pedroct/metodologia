@@ -33,6 +33,16 @@ biblioteca. O perfil do projeto decide quais etapas se aplicam e com que profund
 - **O agente de código herda tudo.** As regras aprovadas acabam no arquivo de regras do agente, com link para o
   ADR que as justifica.
 
+## O fluxo
+
+As duas faixas abaixo são os dois fluxos, na ordem em que rodam. Etapas tracejadas são condicionais.
+
+![As etapas dos dois fluxos: arquitetura de 0 a 6, com 3b e 6 condicionais, e depois qualidade de código de 0 a 6, terminando no código medido nos portões](img/fluxo-etapas.svg)
+
+Cada etapa, nos dois fluxos, segue o mesmo ritual:
+
+![O ritual de cada etapa: você chama a skill, a skill condutora lê o checklist, aplica a lente e escreve o documento da etapa, para e pede aprovação; com ajustes, volta ao documento; com o aprovado, a skill registrar-etapa cria o ADR só com os itens aprovados e faz os commits](img/fluxo-ritual.svg)
+
 ## As peças do pacote
 
 | Skill | Papel |
