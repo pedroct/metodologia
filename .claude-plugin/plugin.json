@@ -1,0 +1,10 @@
+{
+  "name": "metodologia",
+  "version": "1.0.0",
+  "description": "Arquitetura e qualidade de código em etapas de revisão, com aprovação e ADRs",
+  "author": { "name": "Pedro Teixeira", "url": "https://github.com/pedroct" },
+  "homepage": "https://github.com/pedroct/metodologia",
+  "repository": "https://github.com/pedroct/metodologia",
+  "license": "MIT",
+  "keywords": ["arquitetura", "adr", "qualidade-de-codigo", "revisao", "skills"]
+}

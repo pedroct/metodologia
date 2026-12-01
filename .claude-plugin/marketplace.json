@@ -1,0 +1,12 @@
+{
+  "name": "metodologia",
+  "description": "Metodologia de arquitetura e qualidade de código em etapas de revisão",
+  "owner": { "name": "Pedro Teixeira", "url": "https://github.com/pedroct" },
+  "plugins": [
+    {
+      "name": "metodologia",
+      "source": "./",
+      "description": "Arquitetura e qualidade de código em etapas de revisão, com aprovação e ADRs"
+    }
+  ]
+}
