@@ -1,9 +1,8 @@
 # Exemplo: um encurtador de URL
 
-Este exemplo acompanha, passo a passo, a metodologia aplicada a um projeto fictício: um encurtador de URL com
-cadastro de usuários e painel de cliques. Cada passo mostra o que digitar, o que o agente respondeu e o que
-mudou no projeto. As respostas são trechos encurtados do ensaio feito antes da versão 1.0.0, com um agente que
-só tinha este plugin instalado.
+O projeto fictício é um encurtador de URL com cadastro de usuários e painel de cliques. Em cada passo está o que
+você digita, a resposta do agente e o que mudou no projeto. As respostas são trechos encurtados do ensaio feito
+antes da versão 1.0.0, com um agente que só tinha este plugin instalado.
 
 ## Antes de começar
 
@@ -36,20 +35,18 @@ as respostas seguintes ("aprovado", "próxima etapa") são mensagens comuns na m
 
 ## Como chamar as skills
 
-Há dois jeitos, e os dois funcionam:
+O jeito mais previsível é digitar o nome da skill com a frase depois, porque não depende de o agente reconhecer
+a intenção:
 
-- **Pelo nome da skill**, com a frase depois. É o jeito mais previsível, porque não depende de o agente
-  reconhecer a intenção:
+```
+/metodologia:arquitetura Começa a arquitetura deste projeto.
+```
 
-  ```
-  /metodologia:arquitetura Começa a arquitetura deste projeto.
-  ```
+A frase sozinha também funciona. O agente reconhece pelo texto qual skill usar:
 
-- **Só com a frase**. O agente reconhece pelo texto qual skill usar:
-
-  ```
-  Começa a arquitetura deste projeto.
-  ```
+```
+Começa a arquitetura deste projeto.
+```
 
 As skills instaladas como plugin têm o prefixo `metodologia:`. Se você instalou pela forma avulsa
 (`npx skills add`), elas não têm prefixo: `/arquitetura`, `/qualidade-codigo`, `/registrar-etapa`, `/portao`.
@@ -130,8 +127,8 @@ Você digita:
 Aprovado o ADR-0001 e o CLAUDE.md, com a stack proposta.
 ```
 
-A skill `registrar-etapa` entrou em ação sozinha. Ela mudou o ADR-0001 para Aceito, criou o inventário de
-pendências, marcou a etapa 0 no checklist e commitou:
+Você não precisa chamar a skill `registrar-etapa`: o agente a usa ao receber a aprovação. Ela mudou o ADR-0001
+para Aceito, criou o inventário de pendências, marcou a etapa 0 no checklist e commitou:
 
 > Pendências: P-01 a P-08 (perguntas abertas, como domínio dos links curtos e volume esperado) e S-01 e S-02
 > (suposições sobre a stack e a origem do país).
@@ -310,7 +307,7 @@ Quando uma fatia de código estiver pronta, você digita:
 /metodologia:portao A fatia zero, só com os documentos, está pronta para o portão.
 ```
 
-O agente rodou o que dava, explicou o resto e não criou nada para fazer um portão passar:
+O agente conferiu os dois portões do registro e não criou nada para fazer um deles passar:
 
 > Aceite do código: reprovaria. O comando `verificar` ainda não existe.
 > Bala traçante: não se aplica. Ele exige a fatia 1 rodando e o ensaio de rollback cronometrado.
