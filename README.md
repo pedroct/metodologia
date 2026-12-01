@@ -1,36 +1,38 @@
 # metodologia
 
-Arquitetura e qualidade de código em etapas de revisão, como skills para o Claude Code e outros agentes.
+Skills para o Claude Code e outros agentes que conduzem a arquitetura e a qualidade de código de um projeto em
+etapas de revisão.
 
-Cada etapa olha o seu projeto por uma lente (*Clean Architecture*, *Domain-Driven Design*, *Designing
-Data-Intensive Applications*, *Release It!*, *Clean Code*, *Refactoring*…), dá uma nota por um questionário
-fixo, propõe ajustes e **para para você aprovar**. Só o que você aprova vira ADR e regra para o agente de código.
-O estado fica nos arquivos do projeto, então dá para parar e retomar em outra sessão.
+Cada etapa examina o projeto pela lente de um livro (*Clean Architecture*, *Domain-Driven Design*, *Designing
+Data-Intensive Applications*, *Release It!*, *Clean Code*, *Refactoring*…), dá uma nota a partir de um
+questionário fixo, propõe ajustes e espera a sua aprovação. Só o que você aprova vira ADR e regra para o agente
+de código. O andamento fica gravado nos arquivos do projeto, então dá para parar e retomar em outra sessão.
 
 ## Instalar
 
-**Como plugin do Claude Code** (recomendado):
+Como plugin do Claude Code:
 
 ```
 /plugin marketplace add pedroct/metodologia
 /plugin install metodologia@metodologia
 ```
 
-As skills aparecem como `/metodologia:arquitetura`, `/metodologia:qualidade-codigo` e assim por diante.
+As skills aparecem com o prefixo do plugin, como `/metodologia:arquitetura` e `/metodologia:qualidade-codigo`, e
+por isso não substituem lentes que você já tenha instalado. É a forma recomendada.
 
-**Como skills avulsas** (Claude Code, Codex e outros agentes que leem `SKILL.md`):
+Como skills avulsas, para o Claude Code, o Codex e outros agentes que leem `SKILL.md`:
 
 ```bash
 npx skills add pedroct/metodologia
 ```
 
-Instale o repositório inteiro: as skills se referem umas às outras, e instalar uma só não funciona. Se você já
-tem alguma das lentes instalada (por exemplo, `clean-code` da wondelai), ela é substituída pela versão congelada
-deste pacote.
+Instale o repositório inteiro, porque as skills se referem umas às outras e uma sozinha não funciona. Nessa forma,
+uma lente que você já tenha (a `clean-code` da wondelai, por exemplo) é substituída pela versão congelada deste
+pacote.
 
 ## Primeiro uso
 
-Abra o agente na pasta do projeto e diga o que quer, com as suas palavras. Bastam frases como:
+Abra o agente na pasta do projeto e escreva o que quer com as suas palavras. Frases como estas bastam:
 
 | Você diz | O que acontece |
 | --- | --- |
@@ -38,7 +40,7 @@ Abra o agente na pasta do projeto e diga o que quer, com as suas palavras. Basta
 | "Aprovado" | Segue para a etapa seguinte, ou registra a etapa aprovada (ADR, índice, regras do agente, commit) |
 | "Aprovado os itens 1 a 4; o 5 fica adiado porque ainda não há carga" | Registra só 1 a 4 e marca o 5 como adiado, com o motivo |
 | "Próxima etapa" | Lê o checklist e faz a primeira etapa ainda não aprovada |
-| "Começa a revisão de qualidade de código" | Mesmo ritual, depois da arquitetura |
+| "Começa a revisão de qualidade de código" | Segue o mesmo ritual no fluxo de qualidade, que vem depois da arquitetura |
 | "A fatia de cadastro está pronta para o portão" | Roda os verificadores, confere os portões e registra o resultado |
 
 Antes do "aprovado", o agente não altera ADR, regras nem código, mesmo que você peça para adiantar.
@@ -55,7 +57,7 @@ Antes do "aprovado", o agente não altera ADR, regras nem código, mesmo que voc
 | | 4 | Dados | `ddia-systems` |
 | | 5 | Produção | `release-it` |
 | | 6 | Cliente web ou mobile (se houver) | `high-perf-browser` |
-| Qualidade | 0 | Base (git, CI, índice, pendências, portões) | — |
+| Qualidade | 0 | Base (git, CI, índice, pendências, portões) | nenhuma |
 | | 1 | Hábitos do projeto | `pragmatic-programmer` |
 | | 2 | Desenho de módulos | `software-design-philosophy` |
 | | 3 | Código limpo | `clean-code` |
@@ -63,7 +65,8 @@ Antes do "aprovado", o agente não altera ADR, regras nem código, mesmo que voc
 | | 5 | Refatoração contínua | `refactoring-patterns` |
 | | 6 | Documentação técnica | `technical-documentation` |
 
-Opcionais: `ux-heuristics` (produto com telas próprias) e `critico` (contestar uma decisão grande).
+Há duas lentes opcionais: `ux-heuristics`, para produtos com telas próprias, e `critico`, para contestar uma
+decisão grande.
 
 ## Leia mais
 
@@ -73,6 +76,6 @@ Opcionais: `ux-heuristics` (produto com telas próprias) e `critico` (contestar 
 
 ## Licença e créditos
 
-MIT ([LICENSE](LICENSE)). As lentes da [wondelai/skills](https://github.com/wondelai/skills) entram sem edição,
-sob a licença MIT delas; a lente `lgpd` deriva da `lgpd-brasil` de Eric Bitencourt de Santana (MIT). Detalhes em
-[NOTICE.md](NOTICE.md).
+O pacote usa a licença MIT ([LICENSE](LICENSE)). As lentes da [wondelai/skills](https://github.com/wondelai/skills)
+entram sem edição, sob a licença MIT delas, e a lente `lgpd` deriva da `lgpd-brasil` de Eric Bitencourt de
+Santana, também MIT. Os detalhes estão em [NOTICE.md](NOTICE.md).
